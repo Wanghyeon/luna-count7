@@ -286,15 +286,15 @@ body[data-state=lost]{--caption:1.75s;--record:2.95s}
 [data-state=lost] .lunar{animation:recede 4s .3s both}
 [data-state=lost] .lucy{animation:portrait 3.4s .58s both}
 body[data-state=lost] #score{display:none}
-body[data-state=lost] section{top:44%;left:5.8%;width:40%;text-align:left}
+body[data-state=lost] section{top:40%;left:5.8%;width:40%;text-align:left}
 body[data-state=lost] h2:not(:empty){
   font:400 min(3.8vw,7.3svh,85px)/1.36 Subtitle,serif;
   letter-spacing:-.045em;text-wrap:balance;word-break:keep-all;
   animation:subtitle 1.18s var(--caption) both;
 }
 body[data-state=lost] #message:not(:empty){
-  width:auto;margin:2.5svh 0 0;color:#c9d6fa;font-size:min(1.94vw,3.65svh,42px);
-  letter-spacing:.025em;font-weight:400;animation:subtitle 1.25s 2.53s both;
+  width:auto;margin:1.7svh 0 0;color:#c9d6fa;font-size:clamp(12px,min(1.72vw,3.25svh),36px);text-shadow:0 1px 5px #010517,0 1px 10px #010517;
+  line-height:1.42;letter-spacing:-.015em;font-weight:400;animation:subtitle 1.25s 2.53s both;
 }
 body[data-state=lost] .actions{top:78%;left:5.8%;width:auto}
 body[data-state=lost] #action{background:#04091e99;backdrop-filter:blur(7px)}
@@ -308,7 +308,7 @@ body[data-state=lost] #action:hover{background:#313d648c}
   .lucy{width:min(70vw,55svh)}
   body[data-state=lost] section{top:12%;left:43%;width:55%}
   body[data-state=lost] h2:not(:empty){font-size:4.8vw}
-  body[data-state=lost] #message:not(:empty){font-size:2.55vw;margin-top:1.7svh}
+  body[data-state=lost] #message:not(:empty){font-size:max(12px,2.35vw);margin-top:1.7svh}
   body[data-state=lost] .actions{top:83%;left:5%}
 }
 @media(max-aspect-ratio:4/5){
@@ -318,7 +318,7 @@ body[data-state=lost] #action:hover{background:#313d648c}
   .lucy{width:min(89vw,49svh);right:calc(36vw - min(44.5vw,24.5svh))}
   body[data-state=lost] section{top:12%;left:6%;width:90%}
   body[data-state=lost] h2:not(:empty){font-size:min(6.5vw,4.2svh);text-wrap:nowrap}
-  body[data-state=lost] #message:not(:empty){font-size:min(4.6vw,3svh);margin-top:1.3svh}
+  body[data-state=lost] #message:not(:empty){font-size:min(4.1vw,2.55svh);margin-top:1.1svh}
   body[data-state=lost] .actions{top:auto;bottom:4.5%;left:6%}
   body[data-state=lost] #action{width:134px;font-size:14px}
 

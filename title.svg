@@ -1,26 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 962 130" width="962" height="130" role="img" aria-labelledby="name">
-<title id="name">TO THE MOON</title>
-<defs>
-  <linearGradient id="foil" x2="0" y2="1">
-    <stop stop-color="#f9eaff"/><stop offset=".32" stop-color="#e4cdff"/>
-    <stop offset=".54" stop-color="#c5a3ff"/><stop offset=".55" stop-color="#ad80ff"/>
-    <stop offset=".87" stop-color="#9976ff"/><stop offset="1" stop-color="#e9baff"/>
-  </linearGradient>
-  <path id="T" d="M-25 20 83 16 75 36H49L46 65 42 56 38 103 12 121 23 36H2Z"/>
-  <path id="O" fill-rule="evenodd" d="M0 39 24 16H88L81 81 57 103H-4L0 62 5 57 0 58ZM25 49 22 83H48L57 74 61 36H38Z"/>
-  <g id="letters" transform="translate(37 0) skewX(-12)">
-    <use href="#T"/><use href="#O" x="82"/>
-    <use href="#T" x="225"/>
-    <path d="M310 16H336L332 49H361L365 16 393 9 383 87 360 109 356 103 359 68H330L326 103H300L305 65 295 57 306 54Z"/>
-    <path d="M400 16H484L461 36H425L423 49H463L445 67H421L419 83H469L448 103H391Z"/>
-    <path d="M526 16 555 16 570 55 611 16H635L625 103H599L604 54 561 92 547 54 541 103 509 117 518 93Z"/>
-    <use href="#O" x="641"/><use href="#O" x="735"/>
-    <path d="M829 16H857L882 65 887 16 919 2 908 74 902 70 906 83 902 114 875 101 851 55 846 103H819Z"/>
-  </g>
-</defs>
-<use href="#letters" y="4" x="-2" fill="#5326b2"/>
-<use href="#letters" fill="url(#foil)" stroke="#f6ddff" stroke-width=".85"/>
-<path fill="#efadff" d="M3 18 123 14 43 12ZM477 107 543 92 511 104ZM893 36 938 1 905 19Z"/>
-<path fill="#99b6ff" d="M67 107H185L141 110ZM622 107H821L646 110Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1630" height="229" viewBox="-6 -2 1630 229" role="img" aria-labelledby="title">
+  <title id="title">TO THE MOON</title>
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="0.1" y2="1">
+      <stop stop-color="#ffc5fa"/><stop offset=".36" stop-color="#edcaff"/>
+      <stop offset=".73" stop-color="#c09aff"/><stop offset="1" stop-color="#916aff"/>
+    </linearGradient>
+    <path id="round" fill-rule="evenodd" d="M0 72 25 50 119 54 139 67 136 134 108 152 20 159 -2 140ZM34 83 30 129 93 124 105 116 108 78 47 76Z"/>
+    <g id="mark" transform="matrix(1 0 -.62 1 100 0)">
+      <!-- TO -->
+      <path d="M-62 66 55 43 189 48 169 73 113 76 108 150 98 165 97 178 68 214 80 76 3 80Z"/>
+      <use href="#round" x="179"/>
+      <!-- THE --><g transform="translate(38)">
+      <path d="M347 56 536 48 519 73 457 76 453 140 446 146 447 157 416 198 425 77 351 80 332 73Z"/>
+      <path d="M528 62 560 25 558 95 625 87 627 56 639 47 654 11 658 87 669 91 657 103 653 135 619 168 623 111 556 118 553 150 523 158Z"/>
+      <path transform="translate(12)" d="M669 56 803 50 784 73 705 78 701 94 771 90 755 112 699 116 696 132 790 119 774 144 680 162 656 149 665 120 657 113 667 103Z"/>
+      </g><!-- MOON --><g transform="translate(80)">
+      <path d="M822 151 844 51 875 46 923 100 994 37 1008 51 1005 146 974 164 976 89 919 137 869 87 857 147 848 150 842 165 808 194Z"/>
+      <use href="#round" x="1019"/>
+      <use href="#round" x="1168"/>
+      <path d="M1315 154 1320 60 1344 46 1410 112 1414 57 1448 22 1441 130 1462 142 1455 145 1565 212 1463 169 1415 153 1348 91 1345 148Z"/></g>
+    </g>
+    <clipPath id="scratches">
+      <path d="M0 104H501L0 108ZM216 132H689V135H216ZM480 110H842L679 117H480ZM899 124H1427V128H899ZM1205 131H1538V133H1205ZM103 144H394L244 148H103Z"/>
+    </clipPath>
+  </defs>
+  <use href="#mark" fill="#4916a2" x="1" y="8"/>
+  <use href="#mark" fill="#7760ff" x="3" y="4"/>
+  <use href="#mark" fill="url(#ink)" stroke="#f9ceff" stroke-width="1.2"/>
+  <g clip-path="url(#scratches)" opacity=".55"><use href="#mark" fill="#8055ee" x="-4"/></g>
+  <path fill="#ffd9fa" d="M5 66 127 43 198 46 114 47ZM573 50 644 2 605 46 616 38 601 54ZM1076 62 1149 7 1104 48 1083 60ZM1540 149 1616 209 1582 188Z"/>
 </svg>
-

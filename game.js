@@ -113,6 +113,33 @@ function start(now) {
   chord([329.63,493.88,659.25], .72, 0, .085);
 }
 
+const lessons = [
+  '실패는 가능성의 끝이 아니라, 새로운 가설의 시작입니다.',
+  '모든 실패는 다음 시도를 위한 데이터입니다.',
+  '실패에서 문제를 발견하고, 문제에서 기회를 발견합니다.',
+  '완벽한 시작보다 중요한 것은 끊임없는 개선입니다.',
+  '실패는 결과가 아니라, 더 나은 해답을 찾아가는 과정입니다.',
+  'LUNA는 실패를 경험으로, 경험을 새로운 가능성으로 바꿉니다.',
+  '하나의 실패가 새로운 해결책의 시작이 됩니다.',
+  '도전하고, 검증하고, 다시 만들어갑니다. LUNA.',
+  '예상과 다른 결과가 다음 가설의 출발점입니다.',
+  '한 번에 하나씩 바꿔야 무엇이 통했는지 보입니다.',
+  '작게 실험하면 더 빨리 배울 수 있습니다.',
+  '사용자가 멈춘 곳에 개선의 힌트가 있습니다.',
+  'LUNA는 오차를 기록하고 다음 시도를 설계합니다.',
+  '해법이 빗나가면 문제부터 다시 살펴봅니다.',
+];
+let lastLesson = -1;
+
+function nextLesson() {
+  // Sample uniformly from every message except the previous one.
+  const count = lessons.length - Number(lastLesson >= 0);
+  let index = Math.floor(Math.random() * count);
+  if (lastLesson >= 0 && index >= lastLesson) index++;
+  lastLesson = index;
+  return lessons[index];
+}
+
 function stop(now) {
   cancelAnimationFrame(frame);
   const elapsed = Math.round(now - startTime);
@@ -129,7 +156,7 @@ function stop(now) {
   } else {
     chord([329.63,246.94,164.81], 3.1, .5, .36);
     $('h2').textContent = '달에 데려다주지 못해 미안해….';
-    $('#message').textContent = '내가 널 달에 데려다줄게';
+    $('#message').textContent = nextLesson();
     action.querySelector('b').textContent = '다시 도전';
     return;
   }
