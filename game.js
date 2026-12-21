@@ -1,9 +1,12 @@
 'use strict';
 const TARGET_MS = 7000;
+const TIMER_VISIBLE_MS = 3000;
+const TIMER_FADE_MS = 220;
 const TOLERANCE_MS = 50;
 const $ = selector => document.querySelector(selector);
 const body = document.body;
 const action = $('#action');
+const timer = $('#timer');
 const sound = $('#sound');
 const help = $('#help');
 const dialog = $('dialog');
@@ -90,6 +93,15 @@ function seconds(ms) {
 // Rendering never advances the clock. Stop always samples the input time independently.
 function renderFrame() {
   const elapsed = performance.now() - startTime;
+  const remaining = TIMER_VISIBLE_MS - elapsed;
+  if (remaining > 0) {
+    timer.textContent = seconds(elapsed);
+    if (!motion.matches && remaining < TIMER_FADE_MS) {
+      timer.style.opacity = remaining / TIMER_FADE_MS;
+    }
+  } else if (timer.hasChildNodes()) {
+    timer.replaceChildren();
+  }
   if (!completed) {
     drawMoon(Math.min(1, elapsed / TARGET_MS));
     if (elapsed >= TARGET_MS) illuminate();
@@ -99,6 +111,7 @@ function renderFrame() {
 
 function start(now) {
   startTime = now;
+  timer.style.opacity = 1;
   body.dataset.state = 'running';
   syncOrbit();
   help.disabled = true;
@@ -141,6 +154,7 @@ function nextLesson() {
 }
 
 function stop(now) {
+  timer.replaceChildren();
   cancelAnimationFrame(frame);
   const elapsed = Math.round(now - startTime);
   const delta = elapsed - TARGET_MS;

@@ -145,6 +145,13 @@ body:not([data-state=idle]) .orbit{opacity:0;transform:scale(1.36)}
 [data-state=running] .opening{animation:depart .36s both}
 @keyframes depart{to{opacity:0;transform:translateY(1.7svh)}}
 [data-state=running] #hint{display:none}
+#timer{
+  position:absolute;top:68%;width:100%;translate:0 -50%;
+  font:400 clamp(18px,4.25svh,54px)/1.1 Arial,sans-serif;
+  font-variant-numeric:tabular-nums;letter-spacing:.065em;color:#eeeaff;
+  text-shadow:0 0 18px #c1a6ff55;pointer-events:none;
+}
+#timer:empty{display:none}
 .skyPlane:after{content:"";position:absolute;inset:44% 21% 46%;background:radial-gradient(closest-side,#2cd9ff2e,transparent)}
 [data-state=running] .halo{animation:launch 1.6s ease-out both}
 @keyframes launch{0%{opacity:1}15%{transform:scale(1.33);opacity:1}100%{transform:scale(1.1);opacity:.76}}
