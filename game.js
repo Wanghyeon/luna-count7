@@ -151,20 +151,17 @@ function stop(now) {
   help.disabled = false;
   if (won) {
     illuminate();
-
+    $('h2').textContent = '“결국 여기까지 왔네, 우리.”';
+    $('#message').textContent = 'LUNA는 기술로 일상의 불편을 해결합니다.';
     chord([261.63,392,523.25,659.25,987.77], 3.8, .92, .24);
   } else {
     chord([329.63,246.94,164.81], 3.1, .5, .36);
     $('h2').textContent = '달에 데려다주지 못해 미안해….';
     $('#message').textContent = nextLesson();
-    action.querySelector('b').textContent = '다시 도전';
-    return;
   }
-  $('h2').textContent = '“결국 여기까지 왔네, 우리.”';
-  $('#message').textContent = 'LUNA는 기술로 일상의 불편을 해결합니다.';
   const time = document.createElement('strong');
   const status = document.createElement('span');
-  status.textContent = '성공';
+  status.textContent = won ? '성공' : '기록';
   const unit = document.createElement('small');
   unit.textContent = '초';
   time.append(seconds(elapsed), unit);
