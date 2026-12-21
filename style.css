@@ -163,7 +163,7 @@ body:is([data-state=won],[data-state=lost]) #timer{animation:freeze .58s both}
 #score{line-height:1.45;text-shadow:0 2px 5px #000}
 
 /* Two depth planes share a 1672 x 940 composition. The dark gap between Earth and the lunar horizon is the seam, so the horizon can rise independently. */
-.scene,.frame,.earth,.surface,.coast,.scene:after{position:absolute;inset:0}
+.scene,.frame,.earth,.surface,.scene:after{position:absolute;inset:0}
 .scene{position:fixed;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .55s}
 .frame{width:max(100%,166svh);height:100%;left:50%;translate:-50% 0}
 .earth,.surface{background:url(horizon.png) center/100% 100% no-repeat}
@@ -212,22 +212,6 @@ body[data-state=won]{--caption:2.55s;--record:3.47s}
 @keyframes earthrise{from{transform:scale(1.09) translateY(-6%)}to{transform:none}}
 @keyframes sunrise{0%{opacity:0;scale:.3}30%{opacity:1;scale:1.5}100%{opacity:.39;scale:.76}}
 
-/* Keep the stopped phase over the flooded railway. */
-.distance{background:#090f20}
-.distance .frame{height:98%;top:0}
-.coast{background:url(tide.png) center/100% 100%;transform-origin:50% 58%}
-.distance:after{background:linear-gradient(#03041994,transparent 16%,transparent 54%,#0708173d 61%,#05061294 72%,#05061278 94%,#050612 98%)}
-[data-state=lost] .distance{opacity:1;transition:opacity 1.7s .49s}
-[data-state=lost] .coast{animation:pullback 3.25s .38s both}
-[data-state=lost] .planet{
-  top:21%;scale:.34;opacity:.85;
-  transition:top 2s .28s,scale 2.2s .28s cubic-bezier(.46,0,.16,1),opacity 2.8s .3s,left 2.8s .22s;
-}
-[data-state=lost][data-timing=late] .planet{left:38%;top:19%;scale:.29}
-[data-state=lost] .halo{opacity:.48;transition:opacity 2.4s}
-[data-state=lost] h2:not(:empty){animation:subtitles 1.15s var(--caption) both}
-@keyframes subtitles{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-@keyframes pullback{from{transform:scale(1.45) translateY(11%)}to{transform:none}}
 @media(max-aspect-ratio:1/1){
   .night{background-size:auto 125%;background-position:center top}
   .night:after{
@@ -245,8 +229,6 @@ body[data-state=won]{--caption:2.55s;--record:3.47s}
   [data-state=running] .planet,[data-state=won] .planet{scale:1.12}
   [data-state=won] h2{font-size:min(8.9vw,5.65svh)}
   .frame{height:90%;width:155svh;top:0}
-  .distance:after{background:linear-gradient(transparent 51%,#07081755 60%,#05061298 67%,#05061277 92%,#050612 98%)}
-  .distance .frame{height:98%;width:max(100%,97svh);top:0}
 
   .scene:after{background:linear-gradient(#07071799,transparent 17%,transparent 56%,#060616b3 67%,#050612 83%)}
   body:is([data-state=won],[data-state=lost]) section{top:62.2%}
@@ -267,7 +249,6 @@ body[data-state=won]{--caption:2.55s;--record:3.47s}
   body:is([data-state=won],[data-state=lost]) .actions{top:86%}
   body:is([data-state=won],[data-state=lost]) #action{height:38px}
   .frame{height:93%}
-  .distance .frame{height:98%}
   #score{font-size:12px;margin-top:1svh}
   #score strong{font-size:clamp(18px,5.25svh,28px)}
 }
@@ -286,16 +267,77 @@ body[data-state=won]{--caption:2.55s;--record:3.47s}
 }
 @media(prefers-reduced-motion:no-preference){
   [data-state=won] .frame{animation:drift 16s 3s ease-in-out infinite alternate}
-  [data-state=lost] .frame{animation:drift 14s 3s ease-in-out infinite alternate}
   [data-state=won] .sun:after{animation:glimmer 7s ease-in-out infinite alternate}
-  [data-state=lost] .coast:after{
-    content:"";position:absolute;inset:0;mix-blend-mode:screen;
-    background:radial-gradient(ellipse 8% 12% at 50% 60%,#e8d0ff7a,transparent);
-    animation:glimmer 5s ease-in-out infinite alternate;
-  }
+
   @keyframes drift{to{scale:1.025}}
   @keyframes glimmer{from{opacity:.15}to{opacity:.85}}
 }
+
+/* Failure only: keep the portrait separate from the lunar landscape. */
+.distance{background:#010410}
+.lunar,.lucy{position:absolute;inset:0}
+.lunar{background:url(lunar.webp) center/cover no-repeat;transform-origin:24% 30%}
+.lucy{
+  top:auto;left:auto;right:-.2vw;bottom:-.2vw;
+  width:min(54vw,93svh);aspect-ratio:958/884;
+  background:url(lucy.webp) center/contain no-repeat;
+  filter:brightness(.88) saturate(.81) drop-shadow(-8px -6px 22px #5982ff24);
+  transform-origin:right bottom;
+}
+.distance:after{
+  background:linear-gradient(0deg,#03061eb0,transparent 30%),
+    radial-gradient(ellipse 44% 24% at 23% 61%,#0205148c,transparent),
+    linear-gradient(#01041980,transparent 18%);
+}
+body[data-state=lost]{--caption:1.75s;--record:2.95s}
+[data-state=lost] .distance{opacity:1;transition:opacity 1.5s .34s}
+[data-state=lost] .planet{opacity:0;scale:.23;top:26%;transition:opacity .94s .24s,scale 1.22s .2s,top 1.22s .2s}
+[data-state=lost] .lunar{animation:recede 4s .3s both}
+[data-state=lost] .lucy{animation:portrait 3.4s .58s both}
+body[data-state=lost] :is(#timer,#score){display:none}
+body[data-state=lost] section{top:44%;left:5.8%;width:40%;text-align:left}
+body[data-state=lost] h2:not(:empty){
+  font:400 min(3.8vw,7.3svh,85px)/1.36 Subtitle,serif;
+  letter-spacing:-.045em;text-wrap:balance;word-break:keep-all;
+  animation:subtitle 1.18s var(--caption) both;
+}
+body[data-state=lost] #message:not(:empty){
+  width:auto;margin:2.5svh 0 0;color:#c9d6fa;font-size:min(1.94vw,3.65svh,42px);
+  letter-spacing:.025em;font-weight:400;animation:subtitle 1.25s 2.53s both;
+}
+body[data-state=lost] .actions{top:78%;left:5.8%;width:auto}
+body[data-state=lost] #action{background:#04091e99;backdrop-filter:blur(7px)}
+body[data-state=lost] #action:hover{background:#313d648c}
+@keyframes recede{from{transform:scale(1.22)}to{transform:none}}
+@keyframes portrait{from{opacity:0;transform:scale(1.09)}55%{opacity:1}to{transform:none}}
+@keyframes subtitle{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(min-aspect-ratio:2/1){.lunar{background-size:100% auto;background-position:center 38%}}
+@media(max-aspect-ratio:6/5){
+  .lunar{background-position:12% center}
+  .lucy{width:min(81vw,64svh)}
+  body[data-state=lost] section{top:12%;left:43%;width:55%}
+  body[data-state=lost] h2:not(:empty){font-size:4.8vw}
+  body[data-state=lost] #message:not(:empty){font-size:2.55vw;margin-top:1.7svh}
+  body[data-state=lost] .actions{top:83%;left:5%}
+}
+@media(max-aspect-ratio:4/5){
+  .lunar{background-size:auto 87%;background-position:15% bottom}
+  .distance{background:#01030c}
+  .lunar{mask-image:linear-gradient(transparent 13%,black 22%)}
+  .lucy{width:min(103vw,56svh);right:calc(36vw - min(51.5vw,28svh))}
+  body[data-state=lost] section{top:12%;left:6%;width:90%}
+  body[data-state=lost] h2:not(:empty){font-size:min(6.5vw,4.2svh);text-wrap:nowrap}
+  body[data-state=lost] #message:not(:empty){font-size:min(4.6vw,3svh);margin-top:1.3svh}
+  body[data-state=lost] .actions{top:auto;bottom:4.5%;left:6%}
+  body[data-state=lost] #action{width:134px;font-size:14px}
+
+
+  .distance:after{background:linear-gradient(0deg,#030721bc,transparent 24%)}
+}
+
+
+
+
 @media(prefers-reduced-motion:reduce){
   *,*::after{animation:none!important;transition:none!important}
   [data-state=running] .opening{visibility:hidden}

@@ -116,25 +116,6 @@ function start(now) {
   chord([329.63,493.88,659.25], .72, 0, .085);
 }
 
-const lessons = [
-  '예상과 다른 결과가 다음 가설의 출발점입니다.',
-  '한 번에 하나씩 바꿔야 무엇이 통했는지 보입니다.',
-  '작게 실험하면 더 빨리 배울 수 있습니다.',
-  '사용자가 멈춘 곳에 개선의 힌트가 있습니다.',
-  'LUNA는 오차를 기록하고 다음 시도를 설계합니다.',
-  '해법이 빗나가면 문제부터 다시 살펴봅니다.',
-];
-let lastLesson = -1;
-
-function nextLesson() {
-  // Sample uniformly from every message except the previous one.
-  const count = lessons.length - Number(lastLesson >= 0);
-  let index = Math.floor(Math.random() * count);
-  if (lastLesson >= 0 && index >= lastLesson) index++;
-  lastLesson = index;
-  return lessons[index];
-}
-
 function stop(now) {
   cancelAnimationFrame(frame);
   const elapsed = Math.round(now - startTime);
@@ -151,14 +132,17 @@ function stop(now) {
     chord([261.63,392,523.25,659.25,987.77], 3.8, .92, .24);
   } else {
     chord([329.63,246.94,164.81], 3.1, .5, .36);
+    timer.textContent = '';
+    $('h2').textContent = '달에 데려다주지 못해 미안해….';
+    $('#message').textContent = '내가 널 달에 데려다줄게';
+    action.querySelector('b').textContent = '다시 도전';
+    return;
   }
-  $('h2').textContent = won ? '“이번엔, 달에 닿았어.”' : '“달에 데려가 주지 못해서 미안해.”';
-  $('#message').textContent = won
-    ? 'LUNA는 기술로 일상의 불편을 해결합니다.'
-    : nextLesson();
+  $('h2').textContent = '“이번엔, 달에 닿았어.”';
+  $('#message').textContent = 'LUNA는 기술로 일상의 불편을 해결합니다.';
   const time = document.createElement('strong');
   const status = document.createElement('span');
-  status.textContent = won ? '성공' : '실패';
+  status.textContent = '성공';
   const unit = document.createElement('small');
   unit.textContent = '초';
   time.append(seconds(elapsed), unit);
