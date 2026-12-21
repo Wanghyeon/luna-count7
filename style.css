@@ -1,0 +1,290 @@
+@font-face{font-family:Manrope;src:url(manrope.woff2);font-weight:600;font-display:swap}
+@font-face{font-family:Subtitle;src:url(subtitle.woff2);font-display:swap}
+*{box-sizing:border-box}
+body{
+  margin:0;overflow:hidden;background:#04050c;color:#faf8ff;
+  font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --size:min(34svh,57vw,430px);
+  --lavender:#c8bdf5;
+}
+.night,.arrival,main{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.night{
+  background:url(night.png) center bottom/100% 100% no-repeat;
+  transition:opacity 1.6s,transform 1.8s;
+}
+
+header,.brand,nav,button{display:flex;align-items:center}
+header{
+  position:relative;z-index:2;justify-content:space-between;
+  padding:clamp(12px,3.8svh,48px) 4.2vw;transition:opacity .8s;
+}
+.brand{font:600 18px Arial,sans-serif;letter-spacing:.28em;gap:12px}
+.brand img{width:30px}
+button{
+  position:relative;justify-content:center;cursor:pointer;touch-action:manipulation;
+  user-select:none;color:inherit;background:none;border:0;font:inherit;
+  pointer-events:auto;-webkit-tap-highlight-color:transparent;
+}
+button:focus-visible{outline:2px solid white;outline-offset:5px}
+nav{gap:7px}
+nav button{width:44px;height:44px}
+nav svg{width:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round}
+nav button:hover{color:var(--lavender)}
+#sound[aria-pressed=false]{color:#a6aacf}
+#sound[aria-pressed=false]:after{content:"";position:absolute;background:currentColor;width:28px;height:2px;transform:rotate(45deg);box-shadow:0 2px #090913}
+[disabled]{visibility:hidden}
+main{text-align:center;height:100svh}
+.planet{
+  position:absolute;left:50%;top:28%;width:var(--size);height:var(--size);
+  transform:translate(-50%,-50%);transform-origin:0 0;
+  transition:top 1.8s,scale 1.8s,opacity .8s;
+}
+.moon,.halo,.wave{position:absolute;inset:0;width:100%;height:100%}
+.moon{filter:drop-shadow(0 0 10px #d2cbff45)}
+.halo{
+  background:radial-gradient(closest-side,#907fdf70,#524b9b44 45%,transparent);
+  inset:-80%;width:260%;height:260%;animation:breathe 6s ease-in-out infinite alternate;
+}
+@keyframes breathe{to{opacity:.72;transform:scale(1.08)}}
+.wave{border-radius:50%;opacity:0;background:radial-gradient(closest-side,#cbbaff8f,transparent);box-shadow:0 0 40px #e3d9ff40}
+.lit .wave{animation:pulse .85s ease-out}
+@keyframes pulse{from{opacity:.85}to{transform:scale(1.38);opacity:0}}
+section,.actions{position:absolute;width:100%;left:0}
+section{top:49%}
+h1,h2,p{margin:0}
+.actions{top:74%;display:grid;justify-items:center;gap:2svh}
+#action,form button{
+  background:#dfd7ff;color:#201b39;gap:15px;width:clamp(188px,25svh,260px);
+  height:clamp(49px,6.6svh,70px);font-size:clamp(16px,2svh,21px);
+  border-radius:100px;transition:background .2s,transform .2s;
+}
+#action b{font-weight:600}
+#action i{width:12px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+#action:hover,form button:hover{background:#f5f1ff}
+#action:active{transform:scale(.97)}
+body:is([data-state=lost],[data-state=won]) :is(.opening,#hint){display:none}
+[data-state=running] .planet{top:37%;scale:1.22}
+
+[data-state=running] .night{opacity:.57;transform:scale(1.08)}
+[data-state=running] #action i{clip-path:none;height:12px;border-radius:2px}
+[data-state=running] #action{background:#f3eeff}
+
+/* The two endings share the subtitle and replay timing. */
+body:is([data-state=lost],[data-state=won]){--caption:1.9s;--record:2.85s}
+body:is([data-state=lost],[data-state=won]) header{opacity:.8}
+body:is([data-state=lost],[data-state=won]) header:focus-within,
+body:is([data-state=lost],[data-state=won]) header:hover{opacity:1}
+h2{
+  font:400 min(3.9svh,5vw,52px)/1.4 Subtitle,serif;
+  text-shadow:0 2px 10px #02020a;
+}
+#message:not(:empty){
+  margin-top:.85svh;color:#d5d4e5;font-size:clamp(13px,min(1.94svh,3.85vw),22px);
+  line-height:1.5;letter-spacing:.01em;text-shadow:0 1px 6px #040414;
+  animation:fade .84s calc(var(--caption) + .43s) both;
+}
+h2:not(:empty){animation:fade 1.1s var(--caption) both}
+#score{
+  margin-top:1.45svh;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(13px,1.8svh,22px);gap:1em;
+  color:#e2e1ed;font-variant-numeric:tabular-nums;animation:fade .85s var(--record) both;
+}
+#score strong{color:white;font:500 clamp(22px,3.35svh,42px)/1.15 Arial,sans-serif;letter-spacing:.02em}
+#score small{font:400 .55em "Malgun Gothic",sans-serif;margin-left:.22em}
+#score span:first-child{color:#d2c5ff;font-weight:600}
+[data-state=won] #score span:first-child{color:#ffde97}
+#score span:last-child{padding-left:1em;border-left:1px solid #dddfff65}
+body:is([data-state=lost],[data-state=won]) .actions{animation:fade .7s calc(var(--record) + .26s) both}
+body:is([data-state=lost],[data-state=won]) #action{
+  background:#14131d80;color:#faf9ff;border:1px solid #f3f2ff80;
+  height:clamp(44px,5.8svh,62px);width:clamp(152px,20svh,208px);font-size:clamp(14px,1.85svh,20px);
+}
+body:is([data-state=lost],[data-state=won]) #action:hover{background:#ffffff25}
+body:is([data-state=lost],[data-state=won]) #action i{
+  clip-path:none;background:none;width:15px;height:15px;border-radius:50%;
+  border:1.6px solid;border-left-color:transparent;transform:rotate(8deg);
+}
+body:is([data-state=lost],[data-state=won]) #action i:before{
+  content:"";position:absolute;top:1px;left:-1px;width:5px;height:5px;
+  border-left:1.6px solid;border-bottom:1.6px solid;
+}
+@keyframes fade{from{opacity:0;visibility:hidden}to{opacity:1;visibility:visible}}
+
+dialog{background:#141321;color:white;border:1px solid #47445b;border-radius:18px;width:min(90%,400px);padding:30px;line-height:1.7}
+dialog::backdrop{background:#04040bc9;backdrop-filter:blur(7px)}
+h3{margin:0;font-size:24px}
+dialog p{margin:18px 0;color:#d4d0e6;word-break:keep-all}
+strong{color:var(--lavender)}
+form button{width:100%;height:48px;font-weight:bold}
+
+/* Opening. The tilted path and five-pointed star follow the club's hoodie drawing. */
+.orbit{
+  position:absolute;width:166.667%;height:auto;left:-33.333%;top:-8.333%;
+  transition:opacity .55s,transform 1.15s;
+}
+.traveler{filter:drop-shadow(0 0 5px #d3b7ff)}
+.constellation{opacity:0}
+h1{
+  font:600 min(7.4svh,7.6vw,98px)/1.16 Manrope,Arial,sans-serif;
+  letter-spacing:.145em;padding-left:.145em;color:#faf9ff;
+}
+.opening p{margin-top:2.1svh;font-size:clamp(16px,2.15svh,24px);letter-spacing:.015em;color:#e1dcf4}
+#hint{margin-top:1svh;font-size:clamp(14px,1.85svh,21px);color:#bcb8ce}
+#hint strong{color:#d4c5ff}
+[data-state=idle] .planet{animation:dawn .95s both}
+[data-state=idle] .moon{animation:float 6s infinite ease-in-out alternate}
+[data-state=idle] h1{animation:enter .74s .12s both}
+[data-state=idle] .opening p,[data-state=idle] #hint{animation:enter .68s .24s both}
+[data-state=idle] .actions{animation:enter .62s .32s both}
+@keyframes float{to{translate:0 -1.7%}}
+@keyframes dawn{from{opacity:0;filter:brightness(.46)}}
+@keyframes enter{from{opacity:0;transform:translateY(8px)}}
+body:not([data-state=idle]) .orbit{opacity:0;transform:scale(1.36)}
+[data-state=running] .opening{animation:depart .36s both}
+@keyframes depart{to{opacity:0;transform:translateY(1.7svh)}}
+[data-state=running] #hint{display:none}
+#timer{
+  position:absolute;top:65%;width:100%;translate:0 -50%;opacity:0;
+  font:400 clamp(24px,4.4svh,54px)/1.2 Arial,sans-serif;
+  font-variant-numeric:tabular-nums;letter-spacing:.065em;color:#eeeaff;
+  text-shadow:0 0 18px #c1a6ff55;
+}
+[data-state=running] #timer{opacity:1;animation:enter .25s both}
+body:is([data-state=won],[data-state=lost]) #timer{animation:freeze .58s both}
+.skyPlane:after{content:"";position:absolute;inset:44% 21% 46%;background:radial-gradient(closest-side,#2cd9ff2e,transparent)}
+@keyframes freeze{0%,42%{opacity:1}100%{opacity:0;transform:translateY(-4px)}}
+[data-state=running] .halo{animation:launch 1.6s ease-out both}
+@keyframes launch{0%{opacity:1}15%{transform:scale(1.33);opacity:1}100%{transform:scale(1.1);opacity:.76}}
+[data-state=running] #action{animation:signal .54s both}
+@keyframes signal{from{background:#b3a4ff;box-shadow:0 0 30px #b3a4ff69}}
+[data-state=running] .night{transition:opacity 3s,transform 7s ease-out;transform:scale(1.23)}
+#score{line-height:1.45;text-shadow:0 2px 5px #000}
+
+/* Two depth planes share a 1672 x 940 composition. The dark gap between Earth and the lunar horizon is the seam, so the horizon can rise independently. */
+.scene,.frame,.earth,.surface,.coast,.scene:after{position:absolute;inset:0}
+.scene{position:fixed;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .55s}
+.frame{width:max(100%,166svh);height:100%;left:50%;translate:-50% 0}
+.earth,.surface{background:url(horizon.png) center/100% 100% no-repeat}
+.skyPlane{position:absolute;inset:0;transform-origin:50% 45%}
+.earth{mask-image:linear-gradient(black 49%,transparent 50%);transform-origin:50% 45%}
+.surface{mask-image:linear-gradient(transparent 51%,black 55%),radial-gradient(ellipse 1.5% 4% at 46.4% 53.5%,black 83%,transparent),radial-gradient(ellipse 1.7% 4% at 53.5% 54.6%,black 82%,transparent);transform-origin:50% 62%}
+.scene:after{content:"";background:linear-gradient(#030519ac,transparent 17%,transparent 61%,#0907189c 70%,#040511ed)}
+.sun{
+  position:absolute;left:71%;top:43.5%;width:39%;aspect-ratio:1;translate:-50% -50%;
+  background:radial-gradient(closest-side,#fff9ce 0%,#ffc674b0 9%,#ff94672e 37%,transparent 100%);
+  mix-blend-mode:screen;
+}
+.sun:after{content:"";position:absolute;inset:49.6% -24%;background:linear-gradient(90deg,transparent,#fff9ce,transparent);filter:blur(3px)}
+body:is([data-state=won],[data-state=lost]) section{top:68%}
+body:is([data-state=won],[data-state=lost]) .actions{top:87%}
+body:is([data-state=won],[data-state=lost]) .night{transform:scale(1.23);opacity:.57}
+body:is([data-state=won],[data-state=lost]) .halo{animation:none}
+body:is([data-state=won],[data-state=lost]) .orbit{visibility:hidden}
+
+/* The opening in the player's crescent becomes the aperture onto Earth. */
+body[data-state=won]{--caption:2.55s;--record:3.47s}
+[data-state=won] .planet{top:37%;scale:1.22;opacity:0;animation:dive 1.45s .46s both;transition:none}
+[data-state=won] .constellation{opacity:1;animation:fade .36s both}
+[data-state=won] .arrival{opacity:1;transition:none;background:#01060d;animation:iris 1.18s .59s both}
+[data-state=won] .surface{animation:land 3.1s .66s both}
+[data-state=won] .skyPlane{animation:earthrise 5s .7s both}
+[data-state=won] .sun{animation:sunrise 4.2s .65s both}
+[data-state=won] main:after{
+  content:"";position:absolute;inset:0;opacity:0;
+  background:radial-gradient(ellipse at 56% 39%,#fffce0,#bdabff 66%,#907fdf);
+  animation:exposure 1.42s .55s;
+}
+[data-state=won] h2{color:#fff6e6;letter-spacing:.025em}
+@keyframes dive{
+  0%{opacity:1;transform:scale(1) translate(-50%,-50%)}
+  42%{opacity:1;transform:scale(1.46) translate(-60%,-50%)}
+  85%{opacity:.65}
+  100%{opacity:0;transform:scale(6.8) translate(-80%,-50%)}
+}
+@keyframes iris{
+  from{clip-path:circle(0 at calc(50% + var(--size)*.365) 37%)}
+  to{clip-path:circle(105vmax at 50% 40%)}
+}
+@keyframes exposure{48%{opacity:.83}}
+@keyframes land{from{transform:scale(1.35) translateY(9%)}to{transform:none}}
+@keyframes earthrise{from{transform:scale(1.09) translateY(-6%)}to{transform:none}}
+@keyframes sunrise{0%{opacity:0;scale:.3}30%{opacity:1;scale:1.5}100%{opacity:.39;scale:.76}}
+
+/* Keep the stopped phase over the flooded railway. */
+.distance{background:#090f20}
+.distance .frame{height:98%;top:0}
+.coast{background:url(tide.png) center/100% 100%;transform-origin:50% 58%}
+.distance:after{background:linear-gradient(#03041994,transparent 16%,transparent 54%,#0708173d 61%,#05061294 72%,#05061278 94%,#050612 98%)}
+[data-state=lost] .distance{opacity:1;transition:opacity 1.7s .49s}
+[data-state=lost] .coast{animation:pullback 3.25s .38s both}
+[data-state=lost] .planet{
+  top:21%;scale:.34;opacity:.85;
+  transition:top 2s .28s,scale 2.2s .28s cubic-bezier(.46,0,.16,1),opacity 2.8s .3s,left 2.8s .22s;
+}
+[data-state=lost][data-timing=late] .planet{left:38%;top:19%;scale:.29}
+[data-state=lost] .halo{opacity:.48;transition:opacity 2.4s}
+[data-state=lost] h2:not(:empty){animation:subtitles 1.15s var(--caption) both}
+@keyframes subtitles{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes pullback{from{transform:scale(1.45) translateY(11%)}to{transform:none}}
+@media(max-aspect-ratio:1/1){
+  .night{background-size:auto 125%;background-position:center top}
+  .night:after{
+    content:"";position:absolute;inset:0;background:url(night.png) center bottom/145% auto no-repeat;
+    mask-image:linear-gradient(to top,black 19vw,transparent 40vw);
+  }
+  .planet{top:30%}
+  h1{font-size:min(9.45vw,6.1svh);letter-spacing:.1em}
+  .opening p{font-size:min(4.05vw,2.45svh,21px);margin-top:2.6svh}
+  #hint{font-size:min(3.8vw,2.15svh,18px)}
+  section{top:51%}
+  .brand{font-size:15px;gap:8px}
+  .brand img{width:25px}
+  nav{gap:0}
+  [data-state=running] .planet,[data-state=won] .planet{scale:1.12}
+  [data-state=won] h2{font-size:min(7vw,4.4svh)}
+  .frame{height:90%;width:155svh;top:0}
+  .distance:after{background:linear-gradient(transparent 51%,#07081755 60%,#05061298 67%,#05061277 92%,#050612 98%)}
+  .distance .frame{height:98%;width:max(100%,97svh);top:0}
+
+  .scene:after{background:linear-gradient(#07071799,transparent 17%,transparent 56%,#060616b3 67%,#050612 83%)}
+  body:is([data-state=won],[data-state=lost]) section{top:64%}
+  body:is([data-state=won],[data-state=lost]) .actions{top:85%}
+}
+@media(max-height:570px){
+  header{padding:4px 3vw}
+  #action{height:42px;font-size:15px}
+  #hint{font-size:13px}
+  .opening p{font-size:14px;margin-top:1.2svh}
+  .actions{top:79%}
+  body:is([data-state=won],[data-state=lost]) section{top:65%}
+  body:is([data-state=won],[data-state=lost]) .actions{top:86%}
+  body:is([data-state=won],[data-state=lost]) #action{height:38px}
+  .frame{height:93%}
+  .distance .frame{height:98%}
+  #score{font-size:12px;margin-top:1svh}
+  #score strong{font-size:clamp(16px,4.9svh,22px)}
+}
+@media(max-height:480px) and (orientation:landscape){
+  body:is([data-state=won],[data-state=lost]) section{top:62%}
+  #message:not(:empty){margin-top:.35svh;font-size:12px;line-height:1.3}
+  .arrival .frame{height:88%}
+  body:is([data-state=won],[data-state=lost]) .actions{top:84.5%}
+  #score{margin-top:.8svh}
+}
+@media(prefers-reduced-motion:no-preference){
+  [data-state=won] .frame{animation:drift 16s 3s ease-in-out infinite alternate}
+  [data-state=lost] .frame{animation:drift 14s 3s ease-in-out infinite alternate}
+  [data-state=won] .sun:after{animation:glimmer 7s ease-in-out infinite alternate}
+  [data-state=lost] .coast:after{
+    content:"";position:absolute;inset:0;mix-blend-mode:screen;
+    background:radial-gradient(ellipse 8% 12% at 50% 60%,#e8d0ff7a,transparent);
+    animation:glimmer 5s ease-in-out infinite alternate;
+  }
+  @keyframes drift{to{scale:1.025}}
+  @keyframes glimmer{from{opacity:.15}to{opacity:.85}}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::after{animation:none!important;transition:none!important}
+  [data-state=running] .opening{visibility:hidden}
+}
+

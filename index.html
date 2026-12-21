@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090913">
+<title>TO THE MOON · LUNA</title>
+<link rel="icon" href="luna.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body data-state="idle">
+<div class="night" aria-hidden="true"></div>
+<div class="scene arrival" aria-hidden="true">
+  <div class="frame">
+    <div class="skyPlane"><div class="earth"></div><div class="sun"></div></div>
+    <div class="surface"></div>
+  </div>
+</div>
+<div class="scene distance" aria-hidden="true">
+  <div class="frame"><div class="coast"></div></div>
+</div>
+<header>
+  <div class="brand"><img src="luna.svg" width="32" alt="">LUNA</div>
+  <nav aria-label="게임 설정">
+    <button id="sound" aria-label="효과음" aria-pressed="true" title="효과음 켜기 / 끄기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M7.5 6v12M12 2v20M16.5 7v10M21 9v6"/></svg>
+    </button>
+    <button id="help" aria-label="게임 방법" title="게임 방법">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2q-2 1.3-2 2.6M12 17v.1"/></svg>
+    </button>
+  </nav>
+</header>
+<main>
+  <div class="planet" aria-hidden="true">
+    <div class="halo"></div>
+    <svg class="orbit" viewBox="-250 -175 500 350" fill="none">
+      <g transform="rotate(-21)">
+        <ellipse rx="236" ry="47" stroke="#c4b8ff" opacity=".52" stroke-width=".8"/>
+        <ellipse rx="228" ry="53" stroke="#c4b8ff" stroke-dasharray="95 305 63 530" opacity=".5" stroke-width=".8"/>
+        <circle cx="-201" cy="24" r="2" fill="#eee7ff"/>
+        <path class="traveler" fill="#f4eeff" d="M0 -9L2 -3 9 -3 4 1 6 8 0 4 -6 8 -4 1 -9 -3 -2 -3Z">
+          <animateMotion dur="24s" repeatCount="indefinite" path="M236 0 A236 47 0 1 1 -236 0 A236 47 0 1 1 236 0"/>
+        </path>
+      </g>
+    </svg>
+    <svg class="moon" viewBox="0 0 300 300">
+      <defs>
+        <mask id="eclipse" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="300">
+          <circle cx="150" cy="150" r="150" fill="white"/>
+          <circle id="shadow" cx="380" cy="150" r="80" fill="black"/>
+        </mask>
+      </defs>
+      <g mask="url(#eclipse)">
+        <image href="moon.png" width="329" height="329" x="-12" y="-11"/>
+        <circle id="middle" cx="192" cy="214" r="160" fill="#524b9b" opacity="0"/>
+        <circle id="inner" cx="214" cy="193" r="130" fill="#272552" opacity="0"/>
+        <g class="constellation" fill="#fcf8ff">
+          <path id="spark" d="M0 -8L2 -2 8 -2 3 1 5 7 0 4 -5 7 -3 1 -8 -2 -2 -2Z" transform="translate(110 173)"/>
+          <use href="#spark" transform="translate(84 33) scale(.45)"/>
+          <use href="#spark" transform="translate(39 94) scale(.68)"/>
+          <circle cx="128" cy="153" r="2"/><circle cx="139" cy="177" r="1.6"/><circle cx="123" cy="190" r="2.5"/>
+        </g>
+      </g>
+    </svg>
+    <div class="wave"></div>
+  </div>
+  <div id="timer" role="timer" aria-label="경과 시간(초)" aria-live="off">00.000</div>
+  <section aria-live="polite">
+    <div class="opening">
+      <h1>TO THE MOON</h1>
+      <p>LUNA와 함께, 아직 닿지 못한 곳으로.</p>
+    </div>
+    <p id="hint"><strong>7초</strong>가 되면 멈춰 주세요.</p>
+    <h2></h2>
+    <p id="message"></p>
+    <p id="score"></p>
+  </section>
+  <div class="actions">
+    <button id="action"><i aria-hidden="true"></i><b>시작하기</b></button>
+  </div>
+</main>
+<dialog aria-labelledby="guide">
+  <h3 id="guide">게임 방법</h3>
+  <p>시작하기를 누른 뒤 7초가 되면 같은 버튼을 다시 눌러 주세요.</p>
+  <p>목표 시간 <strong>7.000초</strong><br>허용 오차 <strong id="range"></strong></p>
+  <p>스페이스바로도 시작하고 멈출 수 있어요.</p>
+  <form method="dialog"><button>확인</button></form>
+</dialog>
+</body></html>
