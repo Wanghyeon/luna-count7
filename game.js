@@ -83,8 +83,6 @@ function illuminate() {
   chord([1046.5, 1568], 1.3);
 }
 
-const timer = $('#timer');
-
 function seconds(ms) {
   return (Math.round(ms) / 1000).toFixed(3).padStart(6, '0');
 }
@@ -92,7 +90,6 @@ function seconds(ms) {
 // Rendering never advances the clock. Stop always samples the input time independently.
 function renderFrame() {
   const elapsed = performance.now() - startTime;
-  timer.textContent = seconds(elapsed);
   if (!completed) {
     drawMoon(Math.min(1, elapsed / TARGET_MS));
     if (elapsed >= TARGET_MS) illuminate();
@@ -119,7 +116,6 @@ function start(now) {
 function stop(now) {
   cancelAnimationFrame(frame);
   const elapsed = Math.round(now - startTime);
-  timer.textContent = seconds(elapsed);
   const delta = elapsed - TARGET_MS;
   const won = Math.abs(delta) <= TOLERANCE_MS;
   drawMoon(won ? 1 : Math.min(1, elapsed / TARGET_MS));
@@ -132,13 +128,12 @@ function stop(now) {
     chord([261.63,392,523.25,659.25,987.77], 3.8, .92, .24);
   } else {
     chord([329.63,246.94,164.81], 3.1, .5, .36);
-    timer.textContent = '';
     $('h2').textContent = '달에 데려다주지 못해 미안해….';
     $('#message').textContent = '내가 널 달에 데려다줄게';
     action.querySelector('b').textContent = '다시 도전';
     return;
   }
-  $('h2').textContent = '“이번엔, 달에 닿았어.”';
+  $('h2').textContent = '“결국 여기까지 왔네, 우리.”';
   $('#message').textContent = 'LUNA는 기술로 일상의 불편을 해결합니다.';
   const time = document.createElement('strong');
   const status = document.createElement('span');
@@ -164,7 +159,6 @@ function reset() {
   $('.orbit').setCurrentTime(0);
   syncOrbit();
   drawMoon(0);
-  timer.textContent = seconds(0);
   $('h2').replaceChildren();
   $('#message').replaceChildren();
   $('#score').replaceChildren();

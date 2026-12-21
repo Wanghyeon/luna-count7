@@ -126,10 +126,10 @@ form button{width:100%;height:48px;font-weight:bold}
 }
 .traveler{filter:drop-shadow(0 0 5px #d3b7ff)}
 .constellation{opacity:0}
-h1{
-  font:600 min(7.4svh,7.6vw,98px)/1.16 Manrope,Arial,sans-serif;
-  letter-spacing:.145em;padding-left:.145em;color:#faf9ff;
-}
+h1{width:min(76svh,82vw,1030px);margin:auto}
+h1 img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 10px #713fff50)}
+h1 img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 10px #713fff50)}
+h1 img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 10px #713fff50)}
 .opening p{margin-top:2.1svh;font-size:clamp(16px,2.15svh,24px);letter-spacing:.015em;color:#e1dcf4}
 #hint{margin-top:1svh;font-size:clamp(14px,1.85svh,21px);color:#bcb8ce}
 #hint strong{color:#d4c5ff}
@@ -145,16 +145,7 @@ body:not([data-state=idle]) .orbit{opacity:0;transform:scale(1.36)}
 [data-state=running] .opening{animation:depart .36s both}
 @keyframes depart{to{opacity:0;transform:translateY(1.7svh)}}
 [data-state=running] #hint{display:none}
-#timer{
-  position:absolute;top:65%;width:100%;translate:0 -50%;opacity:0;
-  font:400 clamp(24px,4.4svh,54px)/1.2 Arial,sans-serif;
-  font-variant-numeric:tabular-nums;letter-spacing:.065em;color:#eeeaff;
-  text-shadow:0 0 18px #c1a6ff55;
-}
-[data-state=running] #timer{opacity:1;animation:enter .25s both}
-body:is([data-state=won],[data-state=lost]) #timer{animation:freeze .58s both}
 .skyPlane:after{content:"";position:absolute;inset:44% 21% 46%;background:radial-gradient(closest-side,#2cd9ff2e,transparent)}
-@keyframes freeze{0%,42%{opacity:1}100%{opacity:0;transform:translateY(-4px)}}
 [data-state=running] .halo{animation:launch 1.6s ease-out both}
 @keyframes launch{0%{opacity:1}15%{transform:scale(1.33);opacity:1}100%{transform:scale(1.1);opacity:.76}}
 [data-state=running] #action{animation:signal .54s both}
@@ -219,7 +210,7 @@ body[data-state=won]{--caption:2.55s;--record:3.47s}
     mask-image:linear-gradient(to top,black 19vw,transparent 40vw);
   }
   .planet{top:30%}
-  h1{font-size:min(9.45vw,6.1svh);letter-spacing:.1em}
+  h1{width:min(89vw,68svh)}
   .opening p{font-size:min(4.05vw,2.45svh,21px);margin-top:2.6svh}
   #hint{font-size:min(3.8vw,2.15svh,18px)}
   section{top:51%}
@@ -227,7 +218,7 @@ body[data-state=won]{--caption:2.55s;--record:3.47s}
   .brand img{width:25px}
   nav{gap:0}
   [data-state=running] .planet,[data-state=won] .planet{scale:1.12}
-  [data-state=won] h2{font-size:min(8.9vw,5.65svh)}
+  [data-state=won] h2{font-size:min(7.65vw,5.65svh)}
   .frame{height:90%;width:155svh;top:0}
 
   .scene:after{background:linear-gradient(#07071799,transparent 17%,transparent 56%,#060616b3 67%,#050612 83%)}
@@ -279,7 +270,7 @@ body[data-state=won]{--caption:2.55s;--record:3.47s}
 .lunar{background:url(lunar.webp) center/cover no-repeat;transform-origin:24% 30%}
 .lucy{
   top:auto;left:auto;right:-.2vw;bottom:-.2vw;
-  width:min(54vw,93svh);aspect-ratio:958/884;
+  width:min(46vw,80svh);aspect-ratio:958/884;
   background:url(lucy.webp) center/contain no-repeat;
   filter:brightness(.88) saturate(.81) drop-shadow(-8px -6px 22px #5982ff24);
   transform-origin:right bottom;
@@ -294,7 +285,7 @@ body[data-state=lost]{--caption:1.75s;--record:2.95s}
 [data-state=lost] .planet{opacity:0;scale:.23;top:26%;transition:opacity .94s .24s,scale 1.22s .2s,top 1.22s .2s}
 [data-state=lost] .lunar{animation:recede 4s .3s both}
 [data-state=lost] .lucy{animation:portrait 3.4s .58s both}
-body[data-state=lost] :is(#timer,#score){display:none}
+body[data-state=lost] #score{display:none}
 body[data-state=lost] section{top:44%;left:5.8%;width:40%;text-align:left}
 body[data-state=lost] h2:not(:empty){
   font:400 min(3.8vw,7.3svh,85px)/1.36 Subtitle,serif;
@@ -314,7 +305,7 @@ body[data-state=lost] #action:hover{background:#313d648c}
 @media(min-aspect-ratio:2/1){.lunar{background-size:100% auto;background-position:center 38%}}
 @media(max-aspect-ratio:6/5){
   .lunar{background-position:12% center}
-  .lucy{width:min(81vw,64svh)}
+  .lucy{width:min(70vw,55svh)}
   body[data-state=lost] section{top:12%;left:43%;width:55%}
   body[data-state=lost] h2:not(:empty){font-size:4.8vw}
   body[data-state=lost] #message:not(:empty){font-size:2.55vw;margin-top:1.7svh}
@@ -324,7 +315,7 @@ body[data-state=lost] #action:hover{background:#313d648c}
   .lunar{background-size:auto 87%;background-position:15% bottom}
   .distance{background:#01030c}
   .lunar{mask-image:linear-gradient(transparent 13%,black 22%)}
-  .lucy{width:min(103vw,56svh);right:calc(36vw - min(51.5vw,28svh))}
+  .lucy{width:min(89vw,49svh);right:calc(36vw - min(44.5vw,24.5svh))}
   body[data-state=lost] section{top:12%;left:6%;width:90%}
   body[data-state=lost] h2:not(:empty){font-size:min(6.5vw,4.2svh);text-wrap:nowrap}
   body[data-state=lost] #message:not(:empty){font-size:min(4.6vw,3svh);margin-top:1.3svh}
